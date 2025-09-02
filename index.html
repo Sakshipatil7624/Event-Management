@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Booking</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", sans-serif; background: #f9fafb; color: #333; }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4f46e5;
+      padding: 15px 40px;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    nav h1 { color: white; font-size: 1.5rem; }
+    nav ul { list-style: none; display: flex; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a { color: white; text-decoration: none; font-weight: 500; }
+    nav ul li a:hover { text-decoration: underline; }
+
+    /* Hero Section */
+    header {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white; text-align: center;
+      padding: 100px 20px;
+      animation: fadeInDown 1.2s ease-in-out;
+    }
+    header h1 { font-size: 3rem; margin-bottom: 15px; }
+    header p { font-size: 1.2rem; margin-bottom: 25px; }
+    .btn {
+      background: white; color: #4f46e5;
+      padding: 12px 25px; border: none;
+      border-radius: 25px; cursor: pointer; font-size: 1rem;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #e0e7ff; transform: scale(1.05); }
+
+    /* Events Section */
+    section { padding: 60px 20px; max-width: 1100px; margin: auto; }
+    .events {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .event-card {
+      background: white; border-radius: 15px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease; opacity: 0; transform: translateY(30px);
+    }
+    .event-card.show { opacity: 1; transform: translateY(0); }
+    .event-card img { width: 100%; height: 180px; object-fit: cover; }
+    .event-card h3 { padding: 15px; color: #4f46e5; }
+    .event-card p { padding: 0 15px 15px; }
+    .event-card button { margin: 0 15px 20px; }
+
+    .event-card:hover { transform: translateY(-8px) scale(1.02); }
+
+    /* Booking Form */
+    .booking {
+      background: #eef2ff; padding: 40px; border-radius: 15px; margin-top: 40px;
+      opacity: 0; transform: scale(0.9); transition: all 0.8s ease;
+    }
+    .booking.show { opacity: 1; transform: scale(1); }
+    .booking h2 { margin-bottom: 20px; color: #4f46e5; text-align: center; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: #4f46e5; outline: none; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 20px;
+      background: #1e1e2f; color: #ddd; margin-top: 40px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>🎟️ Eventify</h1>
+    <ul>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <h1>Find & Book Amazing Events</h1>
+    <p>Concerts • Conferences • Sports • Festivals</p>
+    <button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      Book Tickets
+    </button>
+  </header>
+
+  <!-- Events Section -->
+  <section id="events">
+    <h2 style="text-align:center; margin-bottom:30px; color:#4f46e5;">🔥 Upcoming Events</h2>
+    <div class="events">
+      <div class="event-card">
+        <img src="https://source.unsplash.com/400x300/?concert" alt="Concert">
+        <h3>Live Music Concert</h3>
+        <p>Experience the best bands live in action. 🎶</p>
+        <button class="btn">Book Now</button>
+      </div>
+      <div class="event-card">
+        <img src="https://source.unsplash.com/400x300/?conference" alt="Conference">
+        <h3>Tech Conference 2025</h3>
+        <p>Join top leaders & innovators in technology. 💻</p>
+        <button class="btn">Book Now</button>
+      </div>
+      <div class="event-card">
+        <img src="https://source.unsplash.com/400x300/?sports" alt="Sports">
+        <h3>Championship Finals</h3>
+        <p>Cheer for your favorite team in the finals. ⚽</p>
+        <button class="btn">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking" class="booking">
+    <h2>🎫 Book Your Tickets</h2>
+    <form>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label for="event">Select Event</label>
+        <select id="event" required>
+          <option value="">Choose an Event</option>
+          <option>Live Music Concert</option>
+          <option>Tech Conference 2025</option>
+          <option>Championship Finals</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tickets">Number of Tickets</label>
+        <input type="number" id="tickets" min="1" max="10" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email ID</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>📧 support@eventify.com | © 2025 Eventify</p>
+  </footer>
+
+  <!-- Scroll Animation -->
+  <script>
+    const eventCards = document.querySelectorAll(".event-card");
+    const booking = document.querySelector(".booking");
+
+    function handleScroll() {
+      eventCards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) card.classList.add("show");
+      });
+
+      if (booking.getBoundingClientRect().top < window.innerHeight - 100) {
+        booking.classList.add("show");
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("load", handleScroll);
+
+    // Booking form submit
+    document.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("🎉 Booking Confirmed! Check your email for details.");
+    });
+  </script>
+</body>
+</html>
